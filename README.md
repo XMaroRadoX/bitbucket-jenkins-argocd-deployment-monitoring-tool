@@ -1,8 +1,8 @@
-# Nera Deployment Window
+#  Deployment Window
 
 *"why automate things when you can bring 10 people to press a button"*
 
-Nera Deployment Window is a unified dashboard built with FastAPI that aggregates deployment metrics across Bitbucket, Jenkins, and ArgoCD. It provides an at-a-glance view of Pull Request statuses, associated Jenkins build pipelines (via Blue Ocean), and the resulting application health in ArgoCD. It also supports actions like merging PRs directly from the UI.
+ Deployment Window is a unified dashboard built with FastAPI that aggregates deployment metrics across Bitbucket, Jenkins, and ArgoCD. It provides an at-a-glance view of Pull Request statuses, associated Jenkins build pipelines (via Blue Ocean), and the resulting application health in ArgoCD. It also supports actions like merging PRs directly from the UI.
 
 ## Features
 
