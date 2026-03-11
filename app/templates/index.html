@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nera Deployment Window</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css" />
+    <style>
+        .font-outfit {
+            font-family: 'Outfit', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 antialiased">
+    <div class="w-[95%] mx-auto p-8 space-y-10">
+        <header class="text-center space-y-4">
+            <h1 class="text-5xl font-bold tracking-tight text-slate-100 font-outfit">Nera Deployment Window</h1>
+            <p class="text-slate-400 text-xl italic font-outfit">
+                "why automate things when you can bring 10 people to press a button"
+            </p>
+            <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full mt-6"></div>
+        </header>
+
+        <!-- Input Area (Info Section Removed) -->
+        <div id="links-container" class="bg-slate-900 rounded-2xl shadow-sm border border-slate-800 overflow-hidden">
+            <div class="p-8 border-b border-slate-800 flex flex-col items-center gap-6">
+                <textarea id="links"
+                    class="w-full max-w-3xl h-32 rounded-xl bg-slate-950 border-0 ring-1 ring-slate-800 p-4 font-mono text-sm text-slate-100 focus:ring-2 focus:ring-blue-600 transition-shadow placeholder-slate-600"
+                    placeholder="Paste Bitbucket PR links here (one per line)..."></textarea>
+
+                <div class="flex flex-wrap gap-3 items-center justify-center">
+                    <button id="load"
+                        class="px-6 py-2.5 rounded-full bg-slate-800 text-slate-200 hover:bg-slate-700 ring-1 ring-slate-700 font-medium shadow-sm transition-all">
+                        Load
+                    </button>
+
+                    <button id="change-list" style="display: none;"
+                        class="px-6 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-500 shadow-md hover:shadow-lg transition-all border border-blue-500">
+                        Change List
+                    </button>
+
+                    <button id="force-refresh" style="display: none;"
+                        class="px-6 py-2.5 rounded-full bg-slate-800 text-slate-200 hover:bg-slate-700 ring-1 ring-slate-700 font-medium shadow-sm transition-all focus:ring-2 focus:ring-slate-500 focus:outline-none">
+                        Force Refresh
+                    </button>
+
+                    <button id="stop-connections" style="display: none;"
+                        class="px-6 py-2.5 rounded-full bg-orange-900/30 text-orange-200 hover:bg-orange-900/50 ring-1 ring-orange-900 font-medium shadow-sm transition-all">
+                        Stop Connections
+                    </button>
+
+                    <button id="clear" style="display: none;"
+                        class="px-6 py-2.5 rounded-full bg-red-900/30 text-red-200 hover:bg-red-900/50 ring-1 ring-red-900 font-medium shadow-sm transition-all">
+                        Clear
+                    </button>
+
+                    <button id="merge-all" style="display: none;"
+                        class="px-6 py-2.5 rounded-full bg-purple-700 text-purple-100 hover:bg-purple-600 font-medium shadow-md hover:shadow-lg transition-all border border-purple-600">
+                        Merge All
+                    </button>
+
+                    <button id="sync-button" style="display: none;"
+                        class="px-6 py-2.5 rounded-full bg-emerald-700 text-emerald-100 hover:bg-emerald-600 font-medium shadow-md hover:shadow-lg transition-all border border-emerald-600">
+                        Download Syncable Pods
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="results-area" class="space-y-4" style="display: none;">
+            <div class="flex items-center justify-between px-2">
+                <h2 class="text-2xl font-bold text-slate-100 font-outfit">PR Status</h2>
+                <div id="status" class="text-sm text-slate-400"></div>
+            </div>
+
+            <div id="dashboard-summary" class="grid grid-cols-1 md:grid-cols-4 gap-4 pb-2">
+                <div
+                    class="bg-slate-900 rounded-xl p-4 border border-slate-800 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
+                    <div id="dash-total" class="text-4xl font-bold text-slate-200 font-outfit z-10">0</div>
+                    <div class="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1 z-10">Total PRs</div>
+                </div>
+                <div
+                    class="bg-slate-900 rounded-xl p-4 border border-slate-800 shadow-sm flex flex-col items-center justify-center relative overflow-hidden group">
+                    <div id="dash-merged-bg" class="absolute inset-0 bg-purple-900/0 transition-colors duration-500">
+                    </div>
+                    <div id="dash-merged" class="text-4xl font-bold text-purple-400 font-outfit z-10">0/0</div>
+                    <div class="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1 z-10">Merged</div>
+                </div>
+                <div
+                    class="bg-slate-900 rounded-xl p-4 border border-slate-800 shadow-sm flex flex-col items-center justify-center relative overflow-hidden group">
+                    <div id="dash-built-bg" class="absolute inset-0 bg-green-900/0 transition-colors duration-500">
+                    </div>
+                    <div id="dash-built" class="text-4xl font-bold text-green-400 font-outfit z-10">0/0</div>
+                    <div class="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1 z-10">Builds Success
+                    </div>
+                </div>
+                <div
+                    class="bg-slate-900 rounded-xl p-4 border border-slate-800 shadow-sm flex flex-col items-center justify-center relative overflow-hidden group">
+                    <div id="dash-global-bg" class="absolute inset-0 bg-blue-900/0 transition-colors duration-500">
+                    </div>
+                    <div id="dash-global" class="text-4xl font-bold text-blue-400 font-outfit z-10">0/0</div>
+                    <div class="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1 z-10">Global Sync Good
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 rounded-xl shadow-sm border border-slate-800 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead
+                            class="bg-blue-950 text-blue-200 font-bold tracking-wide text-xs uppercase border-b border-slate-800">
+                            <tr>
+                                <th class="px-6 py-3">PR</th>
+                                <th class="px-6 py-3">Repo</th>
+                                <th class="px-6 py-3">State</th>
+                                <th class="px-6 py-3">Commit</th>
+                                <th class="px-6 py-3">Branch</th>
+                                <th class="px-6 py-3">Jenkins</th>
+                                <th class="px-6 py-3">Build</th>
+                                <th
+                                    class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-blue-100 w-[300px]">
+                                    ArgoCD
+                                </th>
+                                <th
+                                    class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-blue-100">
+                                    Actions
+                                </th>
+                                <th
+                                    class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-blue-100">
+                                    Global Status
+                                </th>
+                                <th
+                                    class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-blue-100">
+                                    Errors
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows" class="text-slate-300 divide-y divide-slate-800 bg-slate-900">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Replace PR Modal -->
+    <div id="replace-modal"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flexitems-center justify-center transition-opacity"
+        style="align-items: center;">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl max-w-lg w-full transform transition-all translate-y-4 opacity-0"
+            id="replace-modal-content">
+            <h3 class="text-xl font-bold text-slate-100 mb-2 font-outfit">Replace PR</h3>
+            <p class="text-sm text-slate-400 mb-6">Enter the new PR URL to replace the current one.</p>
+
+            <input type="text" id="replace-input"
+                class="w-full rounded-xl bg-slate-950 border ring-1 ring-slate-800 p-3 font-mono text-sm text-slate-100 focus:ring-2 focus:ring-blue-600 focus:outline-none transition-shadow mb-6 placeholder-slate-600"
+                placeholder="https://bitbucket.org/...">
+
+            <input type="hidden" id="replace-old-url">
+
+            <div class="flex justify-end gap-3">
+                <button type="button" id="replace-cancel"
+                    class="px-5 py-2 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium transition-colors">Cancel</button>
+                <button type="button" id="replace-confirm"
+                    class="px-5 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-500 font-medium shadow-md transition-all">Replace
+                    PR</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js?v=4"></script>
+</body>
+
+</html>

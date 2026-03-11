@@ -1,0 +1,10 @@
+.link {
+    color: rgb(226, 232, 240);
+    /* blue-600 */
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.link:hover {
+    opacity: 0.85;
+}
