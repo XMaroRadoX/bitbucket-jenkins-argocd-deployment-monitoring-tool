@@ -12,6 +12,16 @@
 - **Merge Actions**: Provides quick actions to merge PRs directly from the unified dashboard interface. 
 - **Modern UI**: Tailored with HTML, JavaScript, and Tailwind CSS for a seamless user experience.
 
+## Screenshots
+
+![Screenshot 1](imgs/Screenshot%202026-02-23%20162618.png)
+![Screenshot 2](imgs/Screenshot%202026-02-23%20170808.png)
+![Screenshot 3](imgs/Screenshot%202026-02-24%20202140.png)
+![Screenshot 4](imgs/Screenshot%202026-02-24%20202200.png)
+![Screenshot 5](imgs/Screenshot%202026-02-24%20202216.png)
+![Screenshot 6](imgs/Screenshot%202026-02-24%20202232.png)
+![Screenshot 7](imgs/Screenshot%202026-02-24%20202314.png)
+
 ## Prerequisites
 
 - Python 3.9+ (if running locally without Docker)
@@ -42,7 +52,8 @@ Edit the `.env` file with your credentials and base URLs. Key variables include:
 
 The easiest way to get the application running alongside its dependencies is by using Docker Compose.
 
-```bash
+
+.```bash
 docker-compose up -d --build
 ```
 The application will be accessible at `http://localhost:8080`.
